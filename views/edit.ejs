@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+    <head>
+        <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Meu editar</title>
+    <link rel="icon" type="image/png" href="/logo.png">
+    <link rel="stylesheet" href="/style.css">
+    </head>
+
+    <body>
+    <header>
+        <img class="logo" src="/logo.png" alt="Logo G4">
+
+    </header>
+    <div class="container estreito">
+    <h2>Editar Registro</h2>
+            <% emailseguro.forEach(function(details) { %>
+                <form action="/edit/<%= details._id %>" method="POST">
+                    <input type="text" value="<%= details.name %>" name="name">
+                    <input type="text" value="<%= details.surname %>" name="surname">
+                    <input type="email" value="<%= details.email%>" name="email">
+                    <div class="acoes-form">
+                        <a href="/show" class="btn btn-danger">Cancelar</a>
+                        <button type="submit">Salvar alteração</button>
+                    </div>
+                </form>
+            <% }) %>
+    </div>
+</body>
+
+</html>

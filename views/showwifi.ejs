@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My CRUD in NodeJS</title>
+    <link rel="icon" type="image/png" href="/logo.png">
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <header>
+        <img class="logo" src="/logo.png" alt="Logo G4">
+
+    </header>
+    <div class="container">
+    <h2>Redes Salvas</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Rede</th>
+                    <th>Senha</th>
+                    <th>Ação</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% redes.forEach(function(details) { %>
+                    <tr>
+                        <td>
+                            <%= details.rede %>
+                        </td>
+                        <td>
+                            <%= details.senha %>
+                        </td>
+
+                        <td> <a class="link-deletar" href="/deletewifi/<%= details._id %>">Deletar</a>
+                        </td>
+                    </tr>
+                    <% }) %>
+            </tbody>
+        </table> <a href="/indexwifi" class="btn">Nova rede</a> <a href="/" class="btn btn-danger">Voltar</a>
+    </div>
+</body>
+
+</html>

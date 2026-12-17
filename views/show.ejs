@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My CRUD in NodeJS</title>
+    <link rel="icon" type="image/png" href="/logo.png">
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <header>
+        <img class="logo" src="/logo.png" alt="Logo G4">
+        <%#<h1>Seraph</h1>%>
+        <%#<p>Node.js + Express + EJS + MongoDB</p>%>
+    </header>
+    <div class="container">
+    <h2>Registros Salvos</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Sobrenome</th>
+                    <th>Email</th>
+                    <th>Ação</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% emailseguro.forEach(function(details) { %>
+                    <tr>
+                        <td>
+                            <%= details.name %>
+                        </td>
+                        <td>
+                            <%= details.surname %>
+                        </td>
+                        <td>
+                            <%= details.email %>
+                        </td>
+                        <td><a class="link-editar" href="/edit/<%= details._id %>">Editar</a> - <a class="link-deletar" href="/delete/<%= details._id %>">Deletar</a>
+                        </td>
+                    </tr>
+                    <% }) %>
+            </tbody>
+        </table> <a href="/index" class="btn">Novo Registro</a> <a href="/" class="btn btn-danger">Voltar</a>
+    </div>
+</body>
+
+</html>
